@@ -133,6 +133,10 @@ body {
     margin-top: 10px;
 }
 
+.phd-announcement {
+    color: #2563eb;
+}
+
 .about-text a {
     color: #2563eb;
     text-decoration: none;
