@@ -18,7 +18,7 @@
     <meta name="twitter:image" content="https://mkxdxdxd.github.io/images/IMG_1711.jpg" />
 
     <!-- Main stylesheet -->
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=photo-viewer" />
 </head>
 
 <body>
@@ -324,7 +324,7 @@
                             <h3 class="pub-title">Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky</h3>
                             <p class="pub-authors">Geon Yeong Park, Gayoung Lee, Jungho Lee, Minhyeok Heo,
                                 <strong><u>Minkyung Kwon</u></strong>, Hyunwook Choi, Junho Kim, Jong Chul Ye,
-                                Sujung Kim, Jin-Hwa Kim&dagger;</p>
+                                Sujung Kim, Jin-Hwa Kim</p>
                             <p class="pub-venue">arXiv, 2026</p>
                             <p class="pub-links">
                                 <a href="https://arxiv.org/abs/2612.05086">arXiv</a>
@@ -431,12 +431,28 @@
                 </ul>
 
                 <div class="photo-dump">
-                    <img src="images/others/IMG_1854_2.jpg" alt="Minkyung's hobby photo" class="dump-item">
-                    <img src="images/others/IMG_4189_2.jpg" alt="Minkyung's hobby photo" class="dump-item">
-                    <img src="images/others/IMG_9133_2.jpg" alt="Minkyung's hobby photo" class="dump-item">
-                    <img src="images/others/IMG_1074.jpg" alt="A pitcher and batter during a baseball game" class="dump-item">
-                    <img src="images/others/IMG_2340.jpg" alt="A baseball stadium viewed from the stands at sunset" class="dump-item">
+                    <a class="dump-link" href="images/others/IMG_1854_2.jpg">
+                        <img src="images/others/IMG_1854_2.jpg" alt="A baseball stadium under floodlights" class="dump-item">
+                    </a>
+                    <a class="dump-link" href="images/others/IMG_4189_2.jpg">
+                        <img src="images/others/IMG_4189_2.jpg" alt="A baseball diamond viewed from above home plate" class="dump-item">
+                    </a>
+                    <a class="dump-link" href="images/others/IMG_9133_2.jpg">
+                        <img src="images/others/IMG_9133_2.jpg" alt="A baseball stadium beside high-rise buildings" class="dump-item">
+                    </a>
+                    <a class="dump-link" href="images/others/IMG_1074.jpg">
+                        <img src="images/others/IMG_1074.jpg" alt="A pitcher and batter during a baseball game" class="dump-item">
+                    </a>
+                    <a class="dump-link" href="images/others/IMG_2340.jpg">
+                        <img src="images/others/IMG_2340.jpg" alt="A baseball stadium viewed from the stands at sunset" class="dump-item">
+                    </a>
                 </div>
+                <dialog class="photo-viewer" aria-label="Enlarged gallery photo">
+                    <img src="images/others/IMG_1854_2.jpg" alt="">
+                    <form method="dialog">
+                        <button type="submit" aria-label="Close photo">&times;</button>
+                    </form>
+                </dialog>
             </div>
         </section>
     </main>
@@ -447,6 +463,25 @@
             <span>Built with plain HTML &amp; CSS, hosted on GitHub Pages.</span>
         </div>
     </footer>
+    <script>
+        const gallery = document.querySelector('.photo-dump');
+        const viewer = document.querySelector('.photo-viewer');
+        const viewerImage = viewer.querySelector('img');
+
+        gallery.addEventListener('click', event => {
+            const link = event.target.closest('.dump-link');
+            if (!link || !viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            event.preventDefault();
+            viewerImage.src = link.href;
+            viewerImage.alt = link.querySelector('img').alt;
+            viewer.showModal();
+        });
+
+        viewer.addEventListener('click', event => {
+            if (event.target === viewer) viewer.close();
+        });
+    </script>
 </body>
 
 </html>

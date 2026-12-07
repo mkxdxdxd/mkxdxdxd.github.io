@@ -426,33 +426,78 @@ body {
     justify-content: flex-start;
 }
 
-.dump-item {
+.dump-link {
     width: 160px;
     height: 160px;
-    object-fit: cover;
     border-radius: 16px;
-    border: 6px solid #ffffff;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+    cursor: zoom-in;
 }
 
-.dump-item:nth-child(3n+1) {
+.dump-item {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    border: 6px solid #ffffff;
+}
+
+.dump-link:nth-child(3n+1) {
     transform: rotate(-3deg);
 }
 
-.dump-item:nth-child(3n+2) {
+.dump-link:nth-child(3n+2) {
     transform: rotate(2deg);
 }
 
-.dump-item:nth-child(3n) {
+.dump-link:nth-child(3n) {
     transform: rotate(-1deg);
 }
 
-.dump-item:hover {
+.dump-link:hover,
+.dump-link:focus-visible {
     transform: rotate(0deg) scale(1.15);
     z-index: 10;
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+}
+
+.photo-viewer {
+    margin: auto;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+}
+
+.photo-viewer::backdrop {
+    background: rgba(15, 23, 42, 0.86);
+}
+
+.photo-viewer img {
+    display: block;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    object-fit: contain;
+}
+
+.photo-viewer button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #111827;
+    color: white;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+.photo-viewer button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
@@ -461,7 +506,7 @@ body {
         gap: 12px;
     }
 
-    .dump-item {
+    .dump-link {
         width: 130px;
         height: 130px;
     }
